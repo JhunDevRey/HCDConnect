@@ -46,7 +46,7 @@ Organizers get the **New event** button and can post only for their own club. Th
 
 | Events dashboard | Event details | New event |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/dashboard.png" width="240" alt="Events dashboard"> | <img src="docs/screenshots/event-details.png" width="240" alt="Event details with RSVP button and the admin's See who's going link"> | <img src="docs/screenshots/new-event.png" width="240" alt="New event form"> |
+| <img src="docs/screenshots/dashboard.png" width="240" alt="Events dashboard on the Past tab, with Completed badges"> | <img src="docs/screenshots/event-details.png" width="240" alt="Details of a completed event, with the admin's edit menu"> | <img src="docs/screenshots/new-event.png" width="240" alt="New event form"> |
 | **Manage users & clubs** | **Dark mode** | |
 | <img src="docs/screenshots/manage-users.png" width="240" alt="Admin screen for managing users and clubs"> | <img src="docs/screenshots/dashboard-dark.png" width="240" alt="Events dashboard in dark mode"> | |
 
