@@ -7,24 +7,85 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
+    <!-- White header: logo, app name and the signed-in role, with search and the menu.
+         The search field hides the logo block while it's open. -->
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
-        android:theme="@style/ThemeOverlay.HCDConnect.Toolbar"
+        style="@style/Widget.HCDConnect.Toolbar.Light"
+        android:theme="@style/ThemeOverlay.HCDConnect.Toolbar.Light"
         android:layout_width="0dp"
-        android:layout_height="?attr/actionBarSize"
+        android:layout_height="72dp"
+        app:contentInsetStart="20dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:menu="@menu/menu_main"
-        app:title="@string/dashboard_title" />
+        app:menu="@menu/menu_main">
 
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:contentDescription="@null"
+                android:src="@drawable/hcdc_logo" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/textAppName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dashboard_title"
+                    android:textAppearance="@style/TextAppearance.HCDConnect.Brand"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="21sp" />
+
+                <TextView
+                    android:id="@+id/textRole"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:visibility="gone"
+                    tools:text="Admin"
+                    tools:visibility="visible" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.appbar.MaterialToolbar>
+
+    <!-- Upcoming / Past as a segmented switch: the indicator is the raised white segment. -->
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tabs"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="52dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_segmented_tabs"
+        android:padding="4dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbar">
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:tabGravity="fill"
+        app:tabIndicator="@drawable/tab_indicator_segment"
+        app:tabIndicatorAnimationMode="elastic"
+        app:tabIndicatorColor="?attr/colorSurfaceContainerLowest"
+        app:tabIndicatorFullWidth="true"
+        app:tabIndicatorGravity="stretch"
+        app:tabMode="fixed"
+        app:tabRippleColor="@null"
+        app:tabSelectedTextColor="?attr/colorPrimary"
+        app:tabTextAppearance="@style/TextAppearance.HCDConnect.Tab"
+        app:tabTextColor="?attr/colorOnSurfaceVariant">
 
         <com.google.android.material.tabs.TabItem
             android:layout_width="wrap_content"
@@ -41,6 +102,7 @@
         android:id="@+id/scrollFilters"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
         android:scrollbars="none"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -52,7 +114,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:paddingHorizontal="16dp"
-            android:paddingVertical="4dp"
+            android:paddingVertical="2dp"
+            app:chipSpacingHorizontal="10dp"
             app:selectionRequired="true"
             app:singleLine="true"
             app:singleSelection="true" />
@@ -73,8 +136,8 @@
             android:layout_height="match_parent"
             android:clipToPadding="false"
             android:paddingHorizontal="16dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="88dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="104dp"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:listitem="@layout/item_campus_event" />
 
@@ -109,11 +172,16 @@
         android:id="@+id/fabNewEvent"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_margin="16dp"
+        android:layout_margin="20dp"
+        android:minHeight="64dp"
+        android:paddingHorizontal="24dp"
         android:text="@string/new_event"
+        android:textAppearance="@style/TextAppearance.HCDConnect.ButtonLarge"
         android:textColor="@color/white"
         android:visibility="gone"
         app:backgroundTint="@color/hcdc_maroon"
+        app:iconPadding="16dp"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.HCDConnect.Fab"
         app:icon="@drawable/ic_add"
         app:iconTint="@color/white"
         app:layout_constraintBottom_toBottomOf="parent"

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Filter chips: a light maroon tint when selected, see-through otherwise. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/chip_selected_background" android:state_checked="true" />
+    <item android:color="@android:color/transparent" />
+</selector>

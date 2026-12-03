@@ -184,6 +184,7 @@
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
         android:text="@string/save_event"
+        style="@style/Widget.HCDConnect.Button.Large"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

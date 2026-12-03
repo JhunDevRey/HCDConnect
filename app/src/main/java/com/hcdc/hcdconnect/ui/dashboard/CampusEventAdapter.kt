@@ -34,8 +34,8 @@ class CampusEventAdapter(
         private val binding: ItemCampusEventBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        private val dateFormat: DateFormat =
-            CampusTime.dateTimeFormat(DateFormat.MEDIUM, DateFormat.SHORT)
+        // e.g. "3 Dec 2026 1:00 pm", in campus time.
+        private val dateFormat: DateFormat = CampusTime.cardDateTimeFormat()
 
         fun bind(event: CampusEvent) = with(binding) {
             val status = event.displayStatus()
@@ -46,8 +46,7 @@ class CampusEventAdapter(
             textDescription.text = event.description
             // Description is optional; hide it so the card doesn't show a blank gap.
             textDescription.isVisible = event.description.isNotBlank()
-            textStatus.text = status.label
-            textStatus.setTextColor(EventStatusColors.colorFor(root, status))
+            EventStatusColors.styleBadge(textStatus, status)
             textGoing.text = goingText(event)
             textGoing.isVisible = textGoing.text.isNotEmpty()
             root.setOnClickListener { onEventClick(event) }

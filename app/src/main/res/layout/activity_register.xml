@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
     tools:context=".ui.auth.RegisterActivity">
 
     <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -21,56 +22,53 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:gravity="center_horizontal"
+            android:gravity="center_vertical"
             android:orientation="vertical"
-            android:padding="24dp">
+            android:paddingHorizontal="28dp"
+            android:paddingVertical="32dp">
 
-            <ImageView
-                android:layout_width="96dp"
-                android:layout_height="96dp"
-                android:contentDescription="@null"
-                android:src="@drawable/hcdc_logo" />
+            <include layout="@layout/view_brand_header" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/app_name"
-                android:textAppearance="?attr/textAppearanceHeadlineMedium"
-                android:textColor="?attr/colorPrimary" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:layout_marginBottom="24dp"
+                android:layout_marginTop="32dp"
+                android:layout_marginBottom="28dp"
                 android:text="@string/create_account_heading"
-                android:textAppearance="?attr/textAppearanceBodyLarge"
-                android:textColor="?attr/colorOnSurfaceVariant" />
+                android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                android:textColor="?attr/colorOnSurface" />
+
+            <TextView
+                style="@style/Widget.HCDConnect.FieldLabel"
+                android:labelFor="@id/editFullName"
+                android:text="@string/hint_full_name" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layoutFullName"
-                style="?attr/textInputOutlinedStyle"
+                style="@style/Widget.HCDConnect.TextInputLayout.Auth"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/hint_full_name">
+                android:layout_height="wrap_content">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/editFullName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:autofillHints="name"
+                    android:hint="@string/hint_full_name"
                     android:inputType="textPersonName|textCapWords" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <TextView
+                style="@style/Widget.HCDConnect.FieldLabel"
+                android:layout_marginTop="20dp"
+                android:labelFor="@id/editEmail"
+                android:text="@string/hint_school_email" />
+
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layoutEmail"
-                style="?attr/textInputOutlinedStyle"
+                style="@style/Widget.HCDConnect.TextInputLayout.Auth"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:hint="@string/hint_school_email"
                 app:helperText="@string/helper_school_email">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -78,16 +76,21 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:autofillHints="emailAddress"
+                    android:hint="@string/hint_school_email"
                     android:inputType="textEmailAddress" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <TextView
+                style="@style/Widget.HCDConnect.FieldLabel"
+                android:layout_marginTop="20dp"
+                android:labelFor="@id/editPassword"
+                android:text="@string/hint_password" />
+
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layoutPassword"
-                style="?attr/textInputOutlinedStyle"
+                style="@style/Widget.HCDConnect.TextInputLayout.Auth"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:hint="@string/hint_password"
                 app:endIconMode="password_toggle"
                 app:errorIconDrawable="@null">
 
@@ -96,16 +99,21 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:autofillHints="newPassword"
+                    android:hint="@string/hint_password"
                     android:inputType="textPassword" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <TextView
+                style="@style/Widget.HCDConnect.FieldLabel"
+                android:layout_marginTop="20dp"
+                android:labelFor="@id/editConfirmPassword"
+                android:text="@string/hint_confirm_password" />
+
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layoutConfirmPassword"
-                style="?attr/textInputOutlinedStyle"
+                style="@style/Widget.HCDConnect.TextInputLayout.Auth"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:hint="@string/hint_confirm_password"
                 app:endIconMode="password_toggle"
                 app:errorIconDrawable="@null">
 
@@ -114,23 +122,27 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:autofillHints="newPassword"
+                    android:hint="@string/hint_confirm_password"
                     android:inputType="textPassword" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/buttonRegister"
+                style="@style/Widget.HCDConnect.Button.Large"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="36dp"
                 android:text="@string/create_account" />
 
             <Button
                 android:id="@+id/buttonGoToLogin"
-                style="?attr/borderlessButtonStyle"
+                style="@style/Widget.HCDConnect.Button.Link"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/have_account_prompt" />
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="40dp"
+                android:text="@string/have_account_prompt"
+                android:textColor="?attr/colorOnSurfaceVariant" />
         </LinearLayout>
     </ScrollView>
 

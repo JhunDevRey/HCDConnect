@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-03
+
+### Changed
+
+- New look for the sign-in, register, dashboard and New Event screens:
+  - **Sign in / Register:** the logo sits beside the HCDConnect name, and the form is left-aligned with a label above each field. Fields and the main button are rounded pills.
+  - **Dashboard:** a white header with the logo, the app name and your role. **Upcoming / Past** is now a segmented switch, and the filter chips are outlined pills (maroon outline and tick when selected). Event cards are warm grey with rounded corners, clock and pin icons for the date and place, and an outlined status badge: maroon for Upcoming/Ongoing, green for Completed, red for Cancelled.
+  - Card dates read like "3 Dec 2026 1:00 pm".
+  - **New Event:** rounder fields and a pill **Save event** button.
+- The page background is a cool near-white instead of cream.
+
 ## [1.2.0] - 2026-11-07
 
 ### Added

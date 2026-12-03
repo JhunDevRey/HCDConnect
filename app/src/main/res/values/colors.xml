@@ -13,4 +13,26 @@
     <color name="hcdc_navy">#05366A</color>
 
     <color name="white">#FFFFFF</color>
+
+    <!-- Page background: a cool near-white behind the white header and warm cards. -->
+    <color name="page_background">#F9F9FB</color>
+
+    <!-- Event cards on the dashboard. -->
+    <color name="event_card_background">#F5F1F0</color>
+    <color name="event_card_stroke">#E7E2E1</color>
+
+    <!-- Selected filter chip. -->
+    <color name="chip_selected_background">#FBEEEE</color>
+    <color name="chip_stroke">#E3E3E8</color>
+
+    <!-- Status badges on event cards: text, outline and fill. -->
+    <color name="status_active_text">#700202</color>
+    <color name="status_active_stroke">#F2C4C4</color>
+    <color name="status_active_background">#FDF2F2</color>
+    <color name="status_done_text">#137A4F</color>
+    <color name="status_done_stroke">#B4E6CC</color>
+    <color name="status_done_background">#F0FAF5</color>
+    <color name="status_cancelled_text">#CE1C3A</color>
+    <color name="status_cancelled_stroke">#F6C2CB</color>
+    <color name="status_cancelled_background">#FEF1F3</color>
 </resources>

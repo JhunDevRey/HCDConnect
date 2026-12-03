@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark mode versions of the dashboard colors in values/colors.xml. -->
+    <color name="page_background">#1B1210</color>
+
+    <color name="event_card_background">#271D1B</color>
+    <color name="event_card_stroke">#3A2E2C</color>
+
+    <color name="chip_selected_background">#4A1A18</color>
+    <color name="chip_stroke">#4A3C3A</color>
+
+    <color name="status_active_text">#FFB4A8</color>
+    <color name="status_active_stroke">#7A2A24</color>
+    <color name="status_active_background">#3A1513</color>
+    <color name="status_done_text">#7FD8AA</color>
+    <color name="status_done_stroke">#2D5C45</color>
+    <color name="status_done_background">#14291F</color>
+    <color name="status_cancelled_text">#FFB3B5</color>
+    <color name="status_cancelled_stroke">#7A2A35</color>
+    <color name="status_cancelled_background">#3A1419</color>
+</resources>

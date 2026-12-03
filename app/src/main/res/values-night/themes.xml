@@ -35,6 +35,9 @@
         <item name="colorOutline">#A08C88</item>
         <item name="colorOutlineVariant">#534340</item>
 
+        <item name="textInputOutlinedStyle">@style/Widget.HCDConnect.TextInputLayout</item>
+        <item name="textInputOutlinedExposedDropdownMenuStyle">@style/Widget.HCDConnect.TextInputLayout.Dropdown</item>
+
         <!-- Lato comes from the text appearances below. A theme-wide android:fontFamily would
              override their weights, so every Material 3 type style is set instead. -->
         <item name="textAppearanceDisplayLarge">@style/TextAppearance.HCDConnect.DisplayLarge</item>

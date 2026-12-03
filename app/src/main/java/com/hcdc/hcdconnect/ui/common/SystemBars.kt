@@ -16,9 +16,23 @@ import androidx.core.view.updatePadding
  *
  * The toolbar grows by the status bar height and pads its content below it; the root is
  * padded for the other system bars (and the keyboard when [includeIme] is true).
+ *
+ * Set [lightHeader] for a white header (the dashboard): the status bar icons then follow the
+ * theme, dark in light mode and light in dark mode.
  */
-fun ComponentActivity.setUpBrandedSystemBars(root: View, toolbar: View, includeIme: Boolean = false) {
-    enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT))
+fun ComponentActivity.setUpBrandedSystemBars(
+    root: View,
+    toolbar: View,
+    includeIme: Boolean = false,
+    lightHeader: Boolean = false
+) {
+    enableEdgeToEdge(
+        statusBarStyle = if (lightHeader) {
+            SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT)
+        } else {
+            SystemBarStyle.dark(Color.TRANSPARENT)
+        }
+    )
 
     // The toolbar's height from the layout (?attr/actionBarSize), before any status bar space.
     val toolbarHeight = toolbar.layoutParams.height

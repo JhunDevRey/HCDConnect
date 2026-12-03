@@ -73,7 +73,7 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        setUpBrandedSystemBars(binding.root, binding.toolbar)
+        setUpBrandedSystemBars(binding.root, binding.toolbar, lightHeader = true)
         binding.toolbar.menu.findItem(R.id.action_account).title =
             getString(R.string.signed_in_as, user.email.orEmpty())
 
@@ -122,7 +122,9 @@ class MainActivity : AppCompatActivity() {
                         }
                         binding.fabNewEvent.isVisible = roles.showsNewEventButton
                         binding.toolbar.menu.findItem(R.id.action_manage_organizers).isVisible = roles.isAdmin
-                        binding.toolbar.subtitle = subtitleFor(roles)
+                        val role = subtitleFor(roles)
+                        binding.textRole.text = role
+                        binding.textRole.isVisible = role != null
                     }
                 }
                 launch { viewModel.actionState.collect(::renderActions) }
@@ -194,7 +196,7 @@ class MainActivity : AppCompatActivity() {
         finish()
     }
 
-    /** The role only; the email is in the menu, so the toolbar never cuts the role off. */
+    /** The role only, shown under the app name; the email is in the menu. */
     private fun subtitleFor(roles: UserRoles): String? =
         when {
             roles.isAdmin -> getString(R.string.role_admin)

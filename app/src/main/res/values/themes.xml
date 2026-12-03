@@ -24,20 +24,23 @@
         <item name="colorError">@color/hcdc_red</item>
         <item name="colorOnError">@color/white</item>
 
-        <!-- Cream page background with white cards, like the site's sections. -->
-        <item name="android:colorBackground">@color/hcdc_cream</item>
+        <!-- Cool near-white page with a white header and warm grey event cards. -->
+        <item name="android:colorBackground">@color/page_background</item>
         <item name="colorOnBackground">@color/hcdc_ink</item>
-        <item name="colorSurface">@color/hcdc_cream</item>
+        <item name="colorSurface">@color/page_background</item>
         <item name="colorOnSurface">@color/hcdc_ink</item>
-        <item name="colorSurfaceVariant">#F2E7DC</item>
-        <item name="colorOnSurfaceVariant">@color/hcdc_body_text</item>
+        <item name="colorSurfaceVariant">#EEEFF3</item>
+        <item name="colorOnSurfaceVariant">#5B5960</item>
         <item name="colorSurfaceContainerLowest">@color/white</item>
         <item name="colorSurfaceContainerLow">@color/white</item>
-        <item name="colorSurfaceContainer">#F6EFE4</item>
-        <item name="colorSurfaceContainerHigh">#F3EBDF</item>
-        <item name="colorSurfaceContainerHighest">#EDE3D6</item>
-        <item name="colorOutline">#857370</item>
-        <item name="colorOutlineVariant">#D8C2BD</item>
+        <item name="colorSurfaceContainer">#F3F3F6</item>
+        <item name="colorSurfaceContainerHigh">#EEEFF3</item>
+        <item name="colorSurfaceContainerHighest">#E7E8EC</item>
+        <item name="colorOutline">#9A989E</item>
+        <item name="colorOutlineVariant">#DEDEE4</item>
+
+        <item name="textInputOutlinedStyle">@style/Widget.HCDConnect.TextInputLayout</item>
+        <item name="textInputOutlinedExposedDropdownMenuStyle">@style/Widget.HCDConnect.TextInputLayout.Dropdown</item>
 
         <!-- Lato everywhere: default text plus every Material 3 type style. -->
         <!-- Lato comes from the text appearances below. A theme-wide android:fontFamily would
@@ -91,6 +94,185 @@
         <item name="colorOnSurfaceVariant">@color/white</item>
         <item name="actionMenuTextColor">@color/white</item>
         <item name="actionMenuTextAppearance">@style/TextAppearance.HCDConnect.LabelLarge</item>
+    </style>
+
+    <!-- The dashboard's white header: dark icons, the logo and app name drawn in the layout. -->
+    <style name="Widget.HCDConnect.Toolbar.Light" parent="Widget.Material3.Toolbar">
+        <item name="android:background">?attr/colorSurfaceContainerLow</item>
+        <item name="navigationIconTint">?attr/colorOnSurface</item>
+        <item name="popupTheme">@style/Theme.HCDConnect</item>
+    </style>
+
+    <style name="ThemeOverlay.HCDConnect.Toolbar.Light" parent="">
+        <item name="colorControlNormal">?attr/colorOnSurface</item>
+        <item name="actionMenuTextColor">?attr/colorOnSurface</item>
+    </style>
+
+    <!-- Large pill buttons for the main action on a screen (Sign in, Register, Save event). -->
+    <style name="Widget.HCDConnect.Button.Large">
+        <item name="android:minHeight">58dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.HCDConnect.ButtonLarge</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.HCDConnect.Pill</item>
+    </style>
+
+    <!-- Text links like "Forgot password?" and "Don't have an account? Register". -->
+    <style name="Widget.HCDConnect.Button.Link" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textAppearance">@style/TextAppearance.HCDConnect.Link</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="ShapeAppearance.HCDConnect.Fab" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+
+    <style name="ShapeAppearance.HCDConnect.Pill" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- Text fields everywhere: rounded corners and a light outline. -->
+    <style name="Widget.HCDConnect.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">18dp</item>
+        <item name="boxCornerRadiusTopEnd">18dp</item>
+        <item name="boxCornerRadiusBottomStart">18dp</item>
+        <item name="boxCornerRadiusBottomEnd">18dp</item>
+        <item name="boxStrokeColor">@color/hcdc_textfield_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="materialThemeOverlay">@style/ThemeOverlay.HCDConnect.TextField</item>
+    </style>
+
+    <style name="Widget.HCDConnect.TextInputLayout.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxCornerRadiusTopStart">18dp</item>
+        <item name="boxCornerRadiusTopEnd">18dp</item>
+        <item name="boxCornerRadiusBottomStart">18dp</item>
+        <item name="boxCornerRadiusBottomEnd">18dp</item>
+        <item name="boxStrokeColor">@color/hcdc_textfield_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="materialThemeOverlay">@style/ThemeOverlay.HCDConnect.Dropdown</item>
+    </style>
+
+    <!-- Lines the dropdown's text up with the other fields. -->
+    <style name="ThemeOverlay.HCDConnect.Dropdown" parent="ThemeOverlay.Material3.AutoCompleteTextView.OutlinedBox">
+        <item name="autoCompleteTextViewStyle">@style/Widget.HCDConnect.AutoCompleteTextView</item>
+    </style>
+
+    <style name="Widget.HCDConnect.AutoCompleteTextView" parent="Widget.Material3.AutoCompleteTextView.OutlinedBox">
+        <item name="android:textAppearance">@style/TextAppearance.HCDConnect.BodyLarge</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingTop">18dp</item>
+        <item name="android:paddingBottom">18dp</item>
+    </style>
+
+    <!-- Sign-in and register fields: rounder, with a stronger outline and a placeholder
+         instead of a floating label (the label sits above the field). -->
+    <style name="Widget.HCDConnect.TextInputLayout.Auth">
+        <item name="boxCornerRadiusTopStart">26dp</item>
+        <item name="boxCornerRadiusTopEnd">26dp</item>
+        <item name="boxCornerRadiusBottomStart">26dp</item>
+        <item name="boxCornerRadiusBottomEnd">26dp</item>
+        <item name="boxStrokeColor">@color/hcdc_textfield_stroke_strong</item>
+        <item name="hintEnabled">false</item>
+        <item name="endIconTint">?attr/colorOnSurface</item>
+    </style>
+
+    <!-- Bigger text inside the fields, as in the design. -->
+    <style name="ThemeOverlay.HCDConnect.TextField" parent="ThemeOverlay.Material3.TextInputEditText.OutlinedBox">
+        <item name="editTextStyle">@style/Widget.HCDConnect.TextInputEditText</item>
+    </style>
+
+    <style name="Widget.HCDConnect.TextInputEditText" parent="Widget.Material3.TextInputEditText.OutlinedBox">
+        <item name="android:textAppearance">@style/TextAppearance.HCDConnect.BodyLarge</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:paddingTop">18dp</item>
+        <item name="android:paddingBottom">18dp</item>
+    </style>
+
+    <!-- Labels above the sign-in and register fields. -->
+    <style name="Widget.HCDConnect.FieldLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.HCDConnect.LabelLarge</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <!-- Dashboard filter chips: outlined pills, maroon outline and a tick when selected. -->
+    <style name="Widget.HCDConnect.Chip.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="chipMinHeight">44dp</item>
+        <item name="chipCornerRadius">22dp</item>
+        <item name="chipBackgroundColor">@color/chip_filter_background</item>
+        <item name="chipStrokeColor">@color/chip_filter_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipStartPadding">10dp</item>
+        <item name="chipEndPadding">10dp</item>
+        <item name="checkedIconTint">?attr/colorOnSurface</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textAppearance">@style/TextAppearance.HCDConnect.Chip</item>
+    </style>
+
+    <!-- Event cards: warm grey with a hairline outline and rounded corners. -->
+    <style name="Widget.HCDConnect.EventCard" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/event_card_background</item>
+        <item name="strokeColor">@color/event_card_stroke</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">1dp</item>
+    </style>
+
+    <!-- Status badge text on the event cards (ONGOING, COMPLETED, ...). -->
+    <style name="TextAppearance.HCDConnect.StatusBadge" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/lato_bold</item>
+        <item name="android:fontFamily">@font/lato_bold</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="TextAppearance.HCDConnect.ButtonLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/lato_bold</item>
+        <item name="android:fontFamily">@font/lato_bold</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+
+    <style name="TextAppearance.HCDConnect.Link" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/lato_bold</item>
+        <item name="android:fontFamily">@font/lato_bold</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="TextAppearance.HCDConnect.Chip" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/lato_bold</item>
+        <item name="android:fontFamily">@font/lato_bold</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="TextAppearance.HCDConnect.Tab" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/lato_bold</item>
+        <item name="android:fontFamily">@font/lato_bold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- "HCDConnect" next to the logo on the header and sign-in screens. -->
+    <style name="TextAppearance.HCDConnect.Brand" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/lato_bold</item>
+        <item name="android:fontFamily">@font/lato_bold</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+
+    <!-- Card titles: heavy, like the design. -->
+    <style name="TextAppearance.HCDConnect.CardTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/lato_black</item>
+        <item name="android:fontFamily">@font/lato_black</item>
+        <item name="android:textSize">19sp</item>
     </style>
 
     <!-- Material 3 type scale in Lato. Sizes and spacing come from the Material 3 parents. -->
