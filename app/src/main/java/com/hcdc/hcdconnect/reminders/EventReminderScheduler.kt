@@ -32,13 +32,26 @@ object EventReminderScheduler {
         // Too close to the start for a reminder. Keep any already-scheduled one rather than
         // cancelling it, so a reminder that's about to fire still does.
         val delay = reminderDelayMillis(start, nowMillis) ?: return
+        enqueue(context, event.eventId, delay, ExistingWorkPolicy.REPLACE)
+    }
+
+    /**
+     * Called by [EventReminderWorker] when the event was moved later after the reminder was
+     * scheduled. The worker is still running under this event's unique name, so the new
+     * reminder is appended to it rather than replacing it, which would cancel the worker
+     * mid-run. It starts once the worker finishes.
+     */
+    fun rescheduleFromWorker(context: Context, eventId: String, delayMillis: Long) {
+        enqueue(context, eventId, delayMillis, ExistingWorkPolicy.APPEND_OR_REPLACE)
+    }
+
+    private fun enqueue(context: Context, eventId: String, delayMillis: Long, policy: ExistingWorkPolicy) {
         val request = OneTimeWorkRequestBuilder<EventReminderWorker>()
-            .setInitialDelay(delay, TimeUnit.MILLISECONDS)
-            .setInputData(workDataOf(EventReminderWorker.KEY_EVENT_ID to event.eventId))
+            .setInitialDelay(delayMillis, TimeUnit.MILLISECONDS)
+            .setInputData(workDataOf(EventReminderWorker.KEY_EVENT_ID to eventId))
             .addTag(TAG)
             .build()
-        WorkManager.getInstance(context)
-            .enqueueUniqueWork(workName(event.eventId), ExistingWorkPolicy.REPLACE, request)
+        WorkManager.getInstance(context).enqueueUniqueWork(workName(eventId), policy, request)
     }
 
     fun syncAll(context: Context, events: List<CampusEvent>, userId: String?) {
@@ -60,7 +73,37 @@ object EventReminderScheduler {
         return delay.takeIf { it > 0 }
     }
 
+    /**
+     * What a reminder that is firing now should do, given the event's current start time.
+     * The event may have been moved since the reminder was scheduled.
+     */
+    fun decideWhenFiring(startMillis: Long, nowMillis: Long): ReminderAction {
+        if (startMillis <= nowMillis) return ReminderAction.Skip
+        val delay = reminderDelayMillis(startMillis, nowMillis)
+        // A little early is fine: it covers small edits and WorkManager timing.
+        return if (delay != null && delay > EARLY_TOLERANCE_MILLIS) {
+            ReminderAction.Reschedule(delay)
+        } else {
+            ReminderAction.Show
+        }
+    }
+
+    /** How much earlier than planned a reminder may still be shown, rather than rescheduled. */
+    const val EARLY_TOLERANCE_MILLIS: Long = 5 * 60 * 1000L
+
     private fun workName(eventId: String) = "event-reminder-$eventId"
 
     private const val TAG = "event-reminder"
+}
+
+/** See [EventReminderScheduler.decideWhenFiring]. */
+sealed interface ReminderAction {
+    /** The event is still about [EventReminderScheduler.LEAD_TIME_MILLIS] away: notify now. */
+    data object Show : ReminderAction
+
+    /** The event was moved later: fire again after [delayMillis] instead. */
+    data class Reschedule(val delayMillis: Long) : ReminderAction
+
+    /** The event has already started: too late for a reminder. */
+    data object Skip : ReminderAction
 }

@@ -9,7 +9,8 @@ import com.hcdc.hcdconnect.data.repository.CampusEventRepository
 /**
  * Fires shortly before an event. Rechecks the event first, so nothing is shown if it was
  * deleted or cancelled, moved into the past, or the user cancelled their RSVP since the
- * reminder was scheduled.
+ * reminder was scheduled. If the event was moved later, the reminder is rescheduled for
+ * the new time instead of showing early.
  */
 class EventReminderWorker(
     context: Context,
@@ -25,9 +26,16 @@ class EventReminderWorker(
             // are retried, since the reminder is still wanted.
             return if (it is NoSuchElementException) Result.success() else Result.retry()
         }
-        val startsInFuture = (event.date?.toDate()?.time ?: 0L) > System.currentTimeMillis()
-        if (event.isGoing(userId) && event.acceptsRsvps() && startsInFuture) {
-            ReminderNotifications.show(applicationContext, event)
+        val start = event.date?.toDate()?.time ?: return Result.success()
+        if (!event.isGoing(userId) || !event.acceptsRsvps()) return Result.success()
+
+        // The event may have been moved since this reminder was scheduled, while the app
+        // was closed. If it's now later, fire again closer to the new time instead.
+        when (val action = EventReminderScheduler.decideWhenFiring(start, System.currentTimeMillis())) {
+            ReminderAction.Show -> ReminderNotifications.show(applicationContext, event)
+            is ReminderAction.Reschedule ->
+                EventReminderScheduler.rescheduleFromWorker(applicationContext, eventId, action.delayMillis)
+            ReminderAction.Skip -> Unit
         }
         return Result.success()
     }

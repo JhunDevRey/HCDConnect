@@ -4,6 +4,7 @@ import com.google.firebase.Timestamp
 import com.hcdc.hcdconnect.data.model.CampusEvent
 import com.hcdc.hcdconnect.data.model.EventStatus
 import com.hcdc.hcdconnect.reminders.EventReminderScheduler
+import com.hcdc.hcdconnect.reminders.ReminderAction
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -15,6 +16,7 @@ class CampusEventTest {
 
     private val now = Date(1_800_000_000_000L)
     private val hour = 60 * 60 * 1000L
+    private val minute = 60 * 1000L
 
     private fun eventAt(offsetMillis: Long, status: EventStatus = EventStatus.UPCOMING, attendees: List<String> = emptyList()) =
         CampusEvent(
@@ -70,5 +72,32 @@ class CampusEventTest {
         assertNull(EventReminderScheduler.reminderDelayMillis(now.time + 30 * 60 * 1000L, now.time))
         assertNull(EventReminderScheduler.reminderDelayMillis(now.time + hour, now.time))
         assertNull(EventReminderScheduler.reminderDelayMillis(now.time - hour, now.time))
+    }
+
+    @Test
+    fun firingReminder_showsWhenEventIsStillAboutAnHourAway() {
+        assertEquals(ReminderAction.Show, EventReminderScheduler.decideWhenFiring(now.time + hour, now.time))
+        // Moved slightly later, or WorkManager ran a little early: still shown.
+        assertEquals(ReminderAction.Show, EventReminderScheduler.decideWhenFiring(now.time + hour + minute * 4, now.time))
+    }
+
+    @Test
+    fun firingReminder_showsWhenEventWasMovedSlightlyEarlier() {
+        assertEquals(ReminderAction.Show, EventReminderScheduler.decideWhenFiring(now.time + minute * 30, now.time))
+    }
+
+    @Test
+    fun firingReminder_reschedulesWhenEventWasMovedLater() {
+        // Was due in an hour, now starts in four: fire again in three.
+        assertEquals(
+            ReminderAction.Reschedule(3 * hour),
+            EventReminderScheduler.decideWhenFiring(now.time + 4 * hour, now.time)
+        )
+    }
+
+    @Test
+    fun firingReminder_skippedWhenEventHasStarted() {
+        assertEquals(ReminderAction.Skip, EventReminderScheduler.decideWhenFiring(now.time, now.time))
+        assertEquals(ReminderAction.Skip, EventReminderScheduler.decideWhenFiring(now.time - hour, now.time))
     }
 }

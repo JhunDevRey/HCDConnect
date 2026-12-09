@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - README screenshots now show the new design.
 
+### Fixed
+
+- Event reminders no longer arrive early when an event you're going to is moved later while the app is closed. The reminder now waits until an hour before the new time.
+
 ## [1.3.0] - 2026-12-03
 
 ### Changed
