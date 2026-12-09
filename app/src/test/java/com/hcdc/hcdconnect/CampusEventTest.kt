@@ -82,16 +82,49 @@ class CampusEventTest {
     }
 
     @Test
-    fun firingReminder_showsWhenEventWasMovedSlightlyEarlier() {
+    fun firingReminder_showsLateWhenEventWasMovedEarlierButHasNotStarted() {
         assertEquals(ReminderAction.Show, EventReminderScheduler.decideWhenFiring(now.time + minute * 30, now.time))
     }
 
     @Test
-    fun firingReminder_reschedulesWhenEventWasMovedLater() {
+    fun firingReminder_checksAgainAtNewReminderTimeWhenEventWasMovedLater() {
         // Was due in an hour, now starts in four: fire again in three.
         assertEquals(
-            ReminderAction.Reschedule(3 * hour),
+            ReminderAction.CheckAgain(3 * hour),
             EventReminderScheduler.decideWhenFiring(now.time + 4 * hour, now.time)
+        )
+    }
+
+    @Test
+    fun firingReminder_checksAgainWithinIntervalWhenEventIsFarAway() {
+        assertEquals(
+            ReminderAction.CheckAgain(EventReminderScheduler.CHECK_INTERVAL_MILLIS),
+            EventReminderScheduler.decideWhenFiring(now.time + 48 * hour, now.time)
+        )
+    }
+
+    @Test
+    fun scheduling_wakesAtReminderTimeOrWithinCheckInterval() {
+        // Reminder due in 2 hours: wake then.
+        assertEquals(2 * hour, EventReminderScheduler.nextWakeDelayMillis(now.time + 3 * hour, now.time))
+        // Event in 2 days: wake within the check interval to look for changes.
+        assertEquals(
+            EventReminderScheduler.CHECK_INTERVAL_MILLIS,
+            EventReminderScheduler.nextWakeDelayMillis(now.time + 48 * hour, now.time)
+        )
+        // Reminder time has passed: nothing to schedule.
+        assertNull(EventReminderScheduler.nextWakeDelayMillis(now.time + minute * 30, now.time))
+    }
+
+    @Test
+    fun eventMovedEarlier_isNoticedAtNextCheckAndRemindedOnTime() {
+        // RSVP'd to an event in 2 days, so the job wakes in 6 hours. Meanwhile it's moved to
+        // 9 hours from now: at that wake-up the event is 3 hours away, so the next wake-up
+        // is the reminder itself, 2 hours later.
+        val wake = now.time + EventReminderScheduler.nextWakeDelayMillis(now.time + 48 * hour, now.time)!!
+        assertEquals(
+            ReminderAction.CheckAgain(2 * hour),
+            EventReminderScheduler.decideWhenFiring(now.time + 9 * hour, wake)
         )
     }
 

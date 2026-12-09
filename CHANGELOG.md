@@ -12,7 +12,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
-- Event reminders no longer arrive early when an event you're going to is moved later while the app is closed. The reminder now waits until an hour before the new time.
+- Event reminders now follow an event you're going to when it's moved while the app is closed:
+  - **Moved later:** the reminder no longer arrives early. It waits until an hour before the new time.
+  - **Moved earlier:** the reminder is no longer lost. Until the reminder is due, the app checks the event at least every 6 hours. If the move is noticed too late for the usual hour's notice, the reminder shows right away, as long as the event hasn't started.
 
 ## [1.3.0] - 2026-12-03
 
